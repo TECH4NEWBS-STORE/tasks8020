@@ -11,7 +11,6 @@ Standard Sailfish look.
   <img src="screenshots/edit.png" width="200">
   <img src="screenshots/account.png" width="200">
 </p>
- The launcher icon (tools/icon.py) follows the stock Sailfish icon style: a rounded shape with one sharp corner, a gradient and a cream symbol.
 
 Sign-in: on first start (and after Log out) the Account screen asks how to connect:
 - Sailfish account: the CalDAV account from Settings → Accounts. Server, path and SSL setting are
