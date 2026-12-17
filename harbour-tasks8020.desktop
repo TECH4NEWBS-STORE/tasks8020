@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+X-Nemo-Application-Type=silica-qt5
+Name=Tasks8020
+Comment=CalDAV tasks for keypad phones
+Icon=harbour-tasks8020
+Exec=/usr/bin/harbour-tasks8020
+
+[X-Sailjail]
+Permissions=Internet;Accounts;Privileged
+OrganizationName=org.tasks8020
+ApplicationName=harbour-tasks8020
