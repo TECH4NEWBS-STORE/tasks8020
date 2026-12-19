@@ -14,6 +14,8 @@ class KeyRouter : public QObject
 {
     Q_OBJECT
     Q_PROPERTY(QStringList log READ log NOTIFY logChanged)
+    // On the home screen Back is left to Sailfish, which closes the app with it.
+    Q_PROPERTY(bool backToSystem MEMBER m_backToSystem)
 public:
     explicit KeyRouter(QQuickWindow *window);
     QStringList log() const { return m_log; }
@@ -28,6 +30,7 @@ signals:
 private:
     QQuickWindow *m_window;
     QStringList m_log;
+    bool m_backToSystem = false;
 };
 
 #endif

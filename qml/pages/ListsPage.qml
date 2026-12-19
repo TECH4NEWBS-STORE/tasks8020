@@ -6,7 +6,11 @@ import "../components/Util.js" as Util
 // Home: New task, Today, All tasks, every task list, Account.
 Page {
     id: page
+    readonly property bool isHome: true     // Back closes the app here
     property bool started: false
+
+    // Holds the focus, so the Back key reaches Sailfish through this page.
+    Item { id: keyCatcher; focus: true }
 
     ListModel { id: rows }
 
@@ -71,7 +75,9 @@ Page {
     Component.onCompleted: rebuild()
 
     onStatusChanged: {
-        if (status !== PageStatus.Active || started) return
+        if (status !== PageStatus.Active) return
+        keyCatcher.forceActiveFocus()
+        if (started) return
         started = true
         if (!Store.configured) {
             // First start or logged out: let the user choose how to connect.
@@ -93,7 +99,7 @@ Page {
 
     CompactHeader {
         id: header
-        title: "Tasks8020"
+        title: "Tasks"
         description: Store.syncing ? (Store.status || qsTr("Syncing…"))
                      : Store.pendingChanges > 0 ? qsTr("%n change(s) to upload", "", Store.pendingChanges)
                      : Store.configured ? Store.accountLabel : qsTr("Not connected")

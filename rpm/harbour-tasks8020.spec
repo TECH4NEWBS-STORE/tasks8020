@@ -48,6 +48,12 @@ done
 %{_datadir}/icons/hicolor/*/apps/%{name}.png
 
 %changelog
+* Sat Dec 19 2026 Tasks8020 - 0.3.7-1
+- Back on the main screen closes the app
+
+* Sat Dec 19 2026 Tasks8020 - 0.3.6-1
+- Shorter name on the phone: "Tasks" in the launcher, on the cover and in the app
+
 * Wed Dec 16 2026 Tasks8020 - 0.3.5-1
 - Ask for the Privileged permission: without it Sailjail hides the accounts database
 

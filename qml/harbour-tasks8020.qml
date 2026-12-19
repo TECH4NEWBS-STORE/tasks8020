@@ -21,6 +21,12 @@ ApplicationWindow {
         onKey: appWindow.routeKey(key, pressed, autoRepeat, inText)
     }
 
+    Binding {
+        target: KeyRouter
+        property: "backToSystem"
+        value: !!(pageStack.currentPage && pageStack.currentPage.isHome === true)
+    }
+
     // Opens the new-task screen from anywhere (cover action, "1" key) via Store.requestNewTask().
     Connections {
         target: Store

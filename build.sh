@@ -4,7 +4,7 @@
 #  2. clang/lld cross-compile against the Sailfish 5.1 aarch64 SDK target (../tasks8020-sdk/sysroot)
 #  3. rpmbuild --target aarch64
 set -e
-V=0.3.5
+V=0.3.7
 ARCH=${1:-aarch64}
 HERE=$(cd "$(dirname "$0")" && pwd)
 SYSROOT=${SYSROOT:-$HOME/tasks8020-sdk/sysroot}

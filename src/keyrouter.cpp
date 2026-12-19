@@ -56,6 +56,8 @@ bool KeyRouter::eventFilter(QObject *obj, QEvent *event)
     const bool inText = isTextEditor(focus);
 
     // While typing, only navigation/confirm/back keys are ours; the rest edit the text.
+    const bool systemBack = m_backToSystem && !inText
+            && (k == Qt::Key_Back || k == Qt::Key_Escape || k == Qt::Key_Backspace);
     const bool route = !inText
             || k == Qt::Key_Up || k == Qt::Key_Down
             || k == Qt::Key_Return || k == Qt::Key_Enter || k == Qt::Key_Select
@@ -65,7 +67,7 @@ bool KeyRouter::eventFilter(QObject *obj, QEvent *event)
         QString line = QStringLiteral("%1  code 0x%2").arg(keyName(k, ke->text())).arg(k, 0, 16);
         if (ke->nativeScanCode())
             line += QStringLiteral("  scan %1").arg(ke->nativeScanCode());
-        line += route ? QStringLiteral("  → app") : QStringLiteral("  → text field");
+        line += systemBack ? QStringLiteral("  → system") : route ? QStringLiteral("  → app") : QStringLiteral("  → text field");
         line += QStringLiteral("\nfocus: %1").arg(focus ? QString::fromLatin1(focus->metaObject()->className())
                                                        : QStringLiteral("none"));
         m_log.prepend(line);
@@ -74,7 +76,7 @@ bool KeyRouter::eventFilter(QObject *obj, QEvent *event)
         emit logChanged();
     }
 
-    if (!route)
+    if (!route || systemBack)
         return false;
     emit key(k, pressed, ke->isAutoRepeat(), inText);
     return true;

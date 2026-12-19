@@ -49,7 +49,7 @@ CoverBackground {
     }
     CoverPlaceholder {
         visible: !Store.configured
-        text: "Tasks8020"
+        text: "Tasks"
         icon.source: "/usr/share/icons/hicolor/86x86/apps/harbour-tasks8020.png"
     }
 

@@ -20,6 +20,7 @@ Item {
         when: windowShown
         property int shot: 0
         property int failures: 0
+        property int sysBack: 0
         function snap(name, item) {
             wait(350)
             var done = false
@@ -44,6 +45,7 @@ Item {
             if (t && [Qt.Key_Up, Qt.Key_Down, Qt.Key_Return, Qt.Key_Enter, Qt.Key_Select, Qt.Key_Back, Qt.Key_Escape].indexOf(k) < 0) {
                 keyClick(k); return
             }
+            if (KeyRouter.backToSystem && !t && [Qt.Key_Back, Qt.Key_Escape, Qt.Key_Backspace].indexOf(k) >= 0) { sysBack++; return }
             KeyRouter.key(k, true, false, t)
             KeyRouter.key(k, false, false, t)
         }
@@ -171,6 +173,9 @@ Item {
             key(Qt.Key_Down); key(Qt.Key_Return); settle(); snap("today")
             back()
             check(ps().depth === 1, "Back key goes back")
+            check(sysBack === 0, "Back on sub-pages never reached the system (" + sysBack + ")")
+            back()
+            check(sysBack === 1 && ps().depth === 1, "Back on home is left to the system")
             key(Qt.Key_Down); key(Qt.Key_Return); settle(); snap("all")
             back()
 

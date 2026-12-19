@@ -30,9 +30,11 @@ D-pad: every key is caught at window level (src/keyrouter.cpp) and handed to the
 Up/Down/OK/Back go to the app; everything else types. Account → Key tester shows the codes.
 
 ## Install
+On the phone the app is called **Tasks**; the package is `harbour-tasks8020`.
+
 1. Settings → Untrusted software → allow.
-2. Download `harbour-tasks8020-0.3.5-1.aarch64.rpm` from [Releases](https://github.com/TECH4NEWBS-STORE/tasks8020/releases), copy it to the phone and tap it, or:
-   `devel-su pkcon install-local harbour-tasks8020-0.3.5-1.aarch64.rpm`
+2. Download `harbour-tasks8020-0.3.7-1.aarch64.rpm` from [Releases](https://github.com/TECH4NEWBS-STORE/tasks8020/releases), copy it to the phone and tap it, or:
+   `devel-su pkcon install-local harbour-tasks8020-0.3.7-1.aarch64.rpm`
 3. First launch asks whether to use the Sailfish account or a Nextcloud login.
 
 ## Keys

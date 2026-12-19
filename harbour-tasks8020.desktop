@@ -1,7 +1,7 @@
 [Desktop Entry]
 Type=Application
 X-Nemo-Application-Type=silica-qt5
-Name=Tasks8020
+Name=Tasks
 Comment=CalDAV tasks for keypad phones
 Icon=harbour-tasks8020
 Exec=/usr/bin/harbour-tasks8020
