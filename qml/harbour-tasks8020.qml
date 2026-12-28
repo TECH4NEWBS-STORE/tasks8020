@@ -38,5 +38,19 @@ ApplicationWindow {
         }
     }
 
-    Component.onCompleted: if (Store.configured) Store.sync()   // pull fresh tasks on start
+    // Pull fresh tasks on start, and again whenever the app comes back to the
+    // foreground (at most once a minute), so tasks added elsewhere show up.
+    property double lastAutoSync: 0
+    function autoSync() {
+        if (!Store.configured || Store.syncing) return
+        var now = Date.now()
+        if (now - lastAutoSync < 60000) return
+        lastAutoSync = now
+        Store.sync()
+    }
+    Connections {
+        target: Qt.application
+        onStateChanged: if (Qt.application.state === Qt.ApplicationActive) appWindow.autoSync()
+    }
+    Component.onCompleted: autoSync()
 }

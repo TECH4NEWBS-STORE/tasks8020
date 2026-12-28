@@ -111,8 +111,27 @@ Item {
             wait(900); settle()
             check(ps().depth === 1, "account screen closes after sign-in")
 
-            // open Personal (rows: new, today, all, Personal...)
-            key(Qt.Key_Down, 3); key(Qt.Key_Return); settle()
+            // Sync row (rows: new, sync, today, all, Personal...)
+            wait(1700); settle()
+            key(Qt.Key_0); key(Qt.Key_Down); key(Qt.Key_Return); wait(100)
+            check(Store.syncing && ps().depth === 1, "OK on Sync now syncs and stays on home")
+            snap("home-syncing")
+            wait(1700); settle()
+
+            // open Groceries, tick everything: "All done" shows, but not over the open Done section
+            key(Qt.Key_0); key(Qt.Key_Down, 6); key(Qt.Key_Return); settle()
+            check(cur().title === "Groceries", "opened Groceries")
+            if (cur().showDone) { key(Qt.Key_3); settle() }
+            for (var g = 0; g < 10 && cur().openCount > 0; g++) { key(Qt.Key_0); key(Qt.Key_Down); key(Qt.Key_Return); wait(700); settle() }
+            check(cur().openCount === 0 && cur().allDoneShown, "All done shows when everything is ticked")
+            key(Qt.Key_3); settle()
+            check(cur().showDone && !cur().allDoneShown, "All done hidden while Done is expanded")
+            snap("all-done-expanded")
+            key(Qt.Key_3); settle()
+            key(Qt.Key_Left); settle()
+
+            // open Personal
+            key(Qt.Key_0); key(Qt.Key_Down, 4); key(Qt.Key_Return); settle()
             check(ps().depth === 2, "opened a list")
             snap("personal")
             var before = Store.tasks("nc-personal", false).length

@@ -15,6 +15,9 @@ Page {
     property bool _keepIndex: false
     property string _armedDelete: ""
     property int openCount: 0
+    property int doneCount: 0
+    // "All done" is hidden while the Done section is open, or it would sit on top of the done tasks.
+    readonly property bool allDoneShown: openCount === 0 && Store.ready && !(showDone && doneCount > 0)
 
     ListModel { id: rows }
 
@@ -45,6 +48,7 @@ Page {
             if (showDone) for (var b = 0; b < done.length; b++) rows.append(fromTask(done[b]))
         }
         openCount = open.length
+        doneCount = done.length
         var idx = -1
         if (_keepIndex) idx = Math.min(keepIdx, rows.count - 1)
         else for (var k = 0; k < rows.count; k++) if (rows.get(k).key === keepKey) { idx = k; break }
@@ -288,7 +292,8 @@ Page {
         }
 
         ViewPlaceholder {
-            enabled: page.openCount === 0 && Store.ready
+            // Hidden while the Done section is open, or it would sit on top of the done tasks.
+            enabled: page.openCount === 0 && Store.ready && !(page.showDone && page.doneCount > 0)
             text: qsTr("All done")
             hintText: page.listReadOnly ? "" : qsTr("Press 1 to add a task")
         }
@@ -298,6 +303,6 @@ Page {
         id: hints
         anchors.bottom: parent.bottom
         status: page.flashText || (Store.syncing ? "" : Store.status)
-        hint: qsTr("OK done · → edit · 1 new · 3 done · 77 del")
+        hint: qsTr("OK done · → edit · 1 new · 3 done · 77 del · * sync")
     }
 }

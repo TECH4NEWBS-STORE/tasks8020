@@ -89,7 +89,9 @@ Page {
                            + "itself, because Sailfish's own calendar sync only downloads events, not tasks. "
                            + "Changes are saved on the phone straight away and uploaded a few seconds later; "
                            + "with no signal they wait for the next sync. If a task was also changed on the server "
-                           + "in the meantime, the server's version wins.")
+                           + "in the meantime, the server's version wins. New tasks from other devices come in "
+                           + "when the app starts or comes back to the front; to fetch them now, choose "
+                           + "Sync now on the main screen or press * anywhere.")
             }
         }
         VerticalScrollDecorator { flickable: flick }

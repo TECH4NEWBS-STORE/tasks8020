@@ -21,6 +21,7 @@ Page {
         var late = 0
         for (var i = 0; i < all.length; i++) if (all[i].due && all[i].dueDays <= 0) late++
         rows.append({ key: "new", kind: "new", name: qsTr("New task"), color: "", count: -1, sub: "" })
+        rows.append({ key: "sync", kind: "sync", name: qsTr("Sync now"), color: "", count: -1, sub: "-" })
         rows.append({ key: "today", kind: "today", name: qsTr("Today"), color: "", count: late, sub: qsTr("Due and overdue") })
         rows.append({ key: "all", kind: "all", name: qsTr("All tasks"), color: "", count: all.length, sub: "" })
         var lists = Store.lists
@@ -45,6 +46,7 @@ Page {
         if (r.kind === "account") { openAccount(); return }
         if (!Store.configured) { openAccount(); return }
         if (r.kind === "new") { Store.requestNewTask(""); return }
+        if (r.kind === "sync") { Store.sync(); return }
         Store.setSetting("lastList", r.key)
         pageStack.push(Qt.resolvedUrl("TasksPage.qml"),
                        { mode: r.kind, listUid: r.kind === "list" ? r.key : "", title: r.name },
@@ -86,7 +88,8 @@ Page {
             // Jump straight back into the list used last time.
             var last = Store.setting("lastList", "")
             for (var i = 0; i < rows.count; i++) {
-                if (rows.get(i).key === last && rows.get(i).kind !== "new" && rows.get(i).kind !== "account") {
+                var kd = rows.get(i).kind
+                if (rows.get(i).key === last && kd !== "new" && kd !== "account" && kd !== "sync") {
                     list.currentIndex = i
                     restoreTimer.start()
                     break
@@ -148,6 +151,7 @@ Page {
                         var n = model.kind === "new" ? "icon-m-add"
                               : model.kind === "today" ? "icon-m-date"
                               : model.kind === "account" ? "icon-m-person"
+                              : model.kind === "sync" ? "icon-m-sync"
                               : "icon-m-note"
                         return "image://theme/" + n + "?" + c
                     }
@@ -158,7 +162,7 @@ Page {
                           verticalCenter: parent.verticalCenter }
                 Label {
                     width: parent.width
-                    text: model.name
+                    text: model.kind === "sync" && Store.syncing ? qsTr("Syncing…") : model.name
                     color: row.current || row.highlighted ? Theme.highlightColor : Theme.primaryColor
                     font.bold: row.current
                     truncationMode: TruncationMode.Fade
@@ -167,7 +171,9 @@ Page {
                     id: subLbl
                     width: parent.width
                     visible: model.sub.length > 0
-                    text: model.sub
+                    text: model.kind === "sync" ? (Store.syncing ? qsTr("Getting tasks from the server")
+                                                   : (Store.status || qsTr("Get new and changed tasks")))
+                                                : model.sub
                     font.pixelSize: Theme.fontSizeExtraSmall
                     color: row.current || row.highlighted ? Theme.secondaryHighlightColor : Theme.secondaryColor
                     truncationMode: TruncationMode.Fade

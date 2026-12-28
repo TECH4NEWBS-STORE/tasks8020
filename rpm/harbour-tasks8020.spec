@@ -48,6 +48,10 @@ done
 %{_datadir}/icons/hicolor/*/apps/%{name}.png
 
 %changelog
+* Mon Dec 28 2026 Tasks8020 - 0.3.8-1
+- "All done" no longer covers the done tasks when the Done section is open
+- Sync now row on the main screen; sync again when the app comes back to the front
+
 * Sat Dec 19 2026 Tasks8020 - 0.3.7-1
 - Back on the main screen closes the app
 
